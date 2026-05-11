@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFuture | Building a Sustainable Future</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons (Replacement for Emojis) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-green: #198754; /* Bootstrap Success Green */
+            --dark-green: #146c43;
+            --light-green: #e8f5e9;
+            --white: #ffffff;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Utility Classes */
+        .text-primary-green { color: var(--primary-green) !important; }
+        .bg-primary-green { background-color: var(--primary-green) !important; }
+        .bg-light-green { background-color: var(--light-green) !important; }
+        .btn-custom {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-green);
+        }
+        .btn-custom:hover {
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        .btn-outline-custom {
+            background-color: transparent;
+            color: var(--primary-green);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-green);
+        }
+        .btn-outline-custom:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 10px;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-green) !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(rgba(20, 108, 67, 0.8), rgba(20, 108, 67, 0.8)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding-top: 80px;
+        }
+        .page-banner {
+            padding: 150px 0 80px 0;
+            background: linear-gradient(rgba(20, 108, 67, 0.9), rgba(20, 108, 67, 0.9)), url('https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed no-repeat;
+            color: var(--white);
+            text-align: center;
+        }
+        .banner-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .custom-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            background-color: var(--white);
+            overflow: hidden;
+        }
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .custom-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        /* Progress Bar */
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            background-color: var(--light-green);
+        }
+        .progress-bar {
+            background-color: var(--primary-green);
+        }
+
+        .section-padding { padding: 100px 0; }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 80px 0 30px 0;
+        }
+        .footer-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .footer-link:hover { color: var(--white); text-decoration: underline; }
+        .social-icon {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: opacity 0.3s ease;
+        }
+        .social-icon:hover { opacity: 0.7; }
+
+        /* Multi-page Display logic */
+        .page-view { display: none; }
+        .page-view.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Article Detail Specific */
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+        .article-content h3 { margin-top: 40px; margin-bottom: 20px; font-weight: 600; }
+        
+        .contact-info-card {
+            background-color: var(--light-green);
+            padding: 30px;
+            border-radius: 12px;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="navigate('home')">
+                <i class="bi bi-globe-americas"></i> EcoFuture
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" onclick="navigate('home')" data-target="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="navigate('programs')" data-target="programs">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="navigate('articles')" data-target="articles">Articles</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="navigate('contact')" data-target="contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><button class="btn btn-custom btn-sm" onclick="navigate('programs')">Join Us</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        
+        <!-- ================= HOME PAGE ================= -->
+        <div id="view-home" class="page-view active">
+            <!-- Hero -->
+            <section class="hero-section">
+                <div class="container reveal">
+                    <h1 class="display-3 fw-bold mb-4">Building a Sustainable Future for Our Planet</h1>
+                    <p class="lead mb-5 mx-auto" style="max-width: 800px;">Join our mission to protect the environment, preserve biodiversity, and promote sustainable living practices. Together, we can create a lasting impact for generations to come.</p>
+                    <button class="btn btn-custom btn-lg me-3" onclick="navigate('programs')">Explore Programs</button>
+                    <button class="btn btn-outline-light btn-lg" onclick="navigate('articles')">Read Our Impact</button>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="py-5 bg-primary-green text-white">
+                <div class="container">
+                    <div class="row text-center g-4">
+                        <div class="col-md-3 col-6 reveal">
+                            <h2 class="display-4 fw-bold mb-2">50K+</h2>
+                            <p class="mb-0">Tons of Waste Reduced</p>
+                        </div>
+                        <div class="col-md-3 col-6 reveal">
+                            <h2 class="display-4 fw-bold mb-2">12M</h2>
+                            <p class="mb-0">Trees Planted</p>
+                        </div>
+                        <div class="col-md-3 col-6 reveal">
+                            <h2 class="display-4 fw-bold mb-2">85K</h2>
+                            <p class="mb-0">Active Volunteers</p>
+                        </div>
+                        <div class="col-md-3 col-6 reveal">
+                            <h2 class="display-4 fw-bold mb-2">100%</h2>
+                            <p class="mb-0">Commitment to Green Energy</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Sustainability -->
+            <section class="section-padding bg-light">
+                <div class="container">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6 reveal">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nature" class="img-fluid rounded-4 shadow-lg">
+                        </div>
+                        <div class="col-lg-6 reveal">
+                            <div class="text-primary-green fw-bold mb-2 text-uppercase tracking-wide">Our Mission</div>
+                            <h2 class="section-title text-start mb-4">Why Sustainability Matters Now More Than Ever</h2>
+                            <p class="text-muted mb-4">The health of our ecosystems directly correlates with human well-being. Climate change, resource depletion, and pollution are not distant threats—they are urgent crises requiring immediate, collective action.</p>
+                            <p class="text-muted mb-4">At EcoFuture, we implement practical, science-backed solutions across communities to restore natural habitats, transition to renewable energy systems, and educate the public on sustainable lifestyle choices.</p>
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-green me-2"></i> Protecting vulnerable marine ecosystems</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-green me-2"></i> Accelerating the transition to solar and wind power</li>
+                                <li class="mb-3"><i class="bi bi-check-circle-fill text-primary-green me-2"></i> Promoting circular economy and zero-waste initiatives</li>
+                            </ul>
+                            <button class="btn btn-outline-custom" onclick="navigate('about')">Learn More About Us</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Highlighted Programs -->
+            <section class="section-padding">
+                <div class="container text-center">
+                    <div class="text-primary-green fw-bold mb-2 text-uppercase">Key Initiatives</div>
+                    <h2 class="section-title">Our Environmental Programs</h2>
+                    <p class="section-subtitle">Discover how we are making a tangible difference through targeted environmental campaigns globally.</p>
+                    
+                    <div class="row g-4 mt-4 text-start">
+                        <!-- Card 1 -->
+                        <div class="col-lg-4 col-md-6 reveal">
+                            <div class="custom-card card h-100">
+                                <img src="https://images.unsplash.com/photo-1611273426858-450d8e8155f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Reforestation">
+                                <div class="card-body p-4">
+                                    <span class="badge bg-light-green text-primary-green mb-2">Reforestation</span>
+                                    <h5 class="card-title fw-bold">Global Tree Restoration</h5>
+                                    <p class="card-text text-muted">Restoring critical forest ecosystems by planting native species in deforested areas to combat carbon emissions.</p>
+                                    <button class="btn btn-outline-custom w-100 mt-3" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="col-lg-4 col-md-6 reveal">
+                            <div class="custom-card card h-100">
+                                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Solar Energy">
+                                <div class="card-body p-4">
+                                    <span class="badge bg-light-green text-primary-green mb-2">Renewable Energy</span>
+                                    <h5 class="card-title fw-bold">Solar for Communities</h5>
+                                    <p class="card-text text-muted">Installing solar panels in rural and underprivileged communities to provide clean, accessible, and affordable energy.</p>
+                                    <button class="btn btn-outline-custom w-100 mt-3" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="col-lg-4 col-md-6 reveal">
+                            <div class="custom-card card h-100">
+                                <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Ocean Clean">
+                                <div class="card-body p-4">
+                                    <span class="badge bg-light-green text-primary-green mb-2">Conservation</span>
+                                    <h5 class="card-title fw-bold">Ocean Plastic Removal</h5>
+                                    <p class="card-text text-muted">Deploying advanced technology to safely remove microplastics and larger debris from our oceans and coastlines.</p>
+                                    <button class="btn btn-outline-custom w-100 mt-3" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 reveal">
+                        <button class="btn btn-custom btn-lg" onclick="navigate('programs')">See All Programs</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="py-5 bg-light-green text-center">
+                <div class="container reveal">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <i class="bi bi-envelope-paper display-4 text-primary-green mb-3"></i>
+                            <h3 class="fw-bold mb-3">Subscribe to Our Newsletter</h3>
+                            <p class="text-muted mb-4">Stay updated with our latest environmental campaigns, tips for sustainable living, and upcoming volunteer opportunities.</p>
+                            <form class="d-flex justify-content-center gap-2 max-w-md mx-auto" onsubmit="event.preventDefault(); showToast();">
+                                <input type="email" class="form-control form-control-lg" placeholder="Enter your email address" required style="max-width: 400px;">
+                                <button type="submit" class="btn btn-custom btn-lg">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PROGRAMS PAGE ================= -->
+        <div id="view-programs" class="page-view">
+            <div class="page-banner">
+                <div class="container reveal">
+                    <h1 class="banner-title">Our Initiatives</h1>
+                    <p class="lead max-w-lg mx-auto">Explore our comprehensive programs designed to tackle the most pressing environmental challenges of our time.</p>
+                </div>
+            </div>
+
+            <section class="section-padding bg-light">
+                <div class="container">
+                    <!-- Filters -->
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 reveal">
+                        <button class="btn btn-custom filter-btn active" data-filter="all">All Programs</button>
+                        <button class="btn btn-outline-custom filter-btn" data-filter="nature">Nature & Forest</button>
+                        <button class="btn btn-outline-custom filter-btn" data-filter="energy">Energy</button>
+                        <button class="btn btn-outline-custom filter-btn" data-filter="waste">Waste Management</button>
+                    </div>
+
+                    <div class="row g-4" id="programsGrid">
+                        <!-- Program Card 1 -->
+                        <div class="col-lg-4 col-md-6 program-item reveal" data-category="nature">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1611273426858-450d8e8155f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Reforestation">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold">Mass Reforestation</h5>
+                                    <p class="card-text text-muted mb-4">Restoring natural habitats across 5 continents to capture carbon and support wildlife.</p>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="fw-semibold text-primary-green">Goal Progress</span>
+                                            <span class="text-muted">75%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-custom w-100" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Program Card 2 -->
+                        <div class="col-lg-4 col-md-6 program-item reveal" data-category="energy">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Wind Energy">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold">Wind Farm Development</h5>
+                                    <p class="card-text text-muted mb-4">Investing in offshore and onshore wind technology to replace fossil fuel dependencies.</p>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="fw-semibold text-primary-green">Goal Progress</span>
+                                            <span class="text-muted">40%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-custom w-100" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Program Card 3 -->
+                        <div class="col-lg-4 col-md-6 program-item reveal" data-category="waste">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Recycling">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold">Urban Recycling Systems</h5>
+                                    <p class="card-text text-muted mb-4">Implementing smart recycling bins and education programs in major metropolitan areas.</p>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="fw-semibold text-primary-green">Goal Progress</span>
+                                            <span class="text-muted">90%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-custom w-100" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Program Card 4 -->
+                        <div class="col-lg-4 col-md-6 program-item reveal" data-category="nature">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1530836369250-ef71a3f5e48c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Urban Farming">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold">Community Urban Farming</h5>
+                                    <p class="card-text text-muted mb-4">Transforming unused city spaces into productive, organic community gardens for local food security.</p>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="fw-semibold text-primary-green">Goal Progress</span>
+                                            <span class="text-muted">60%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-custom w-100" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Program Card 5 -->
+                         <div class="col-lg-4 col-md-6 program-item reveal" data-category="waste">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Plastic Reduction">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold">Zero-Plastic Initiative</h5>
+                                    <p class="card-text text-muted mb-4">Partnering with corporations to eliminate single-use plastics from their supply chains entirely.</p>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="fw-semibold text-primary-green">Goal Progress</span>
+                                            <span class="text-muted">35%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" style="width: 35%"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-custom w-100" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Program Card 6 -->
+                         <div class="col-lg-4 col-md-6 program-item reveal" data-category="nature">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1582967265814-142f36b6f3c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Education">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title fw-bold">Eco Education in Schools</h5>
+                                    <p class="card-text text-muted mb-4">Integrating comprehensive environmental science and sustainability practices into early education curriculums.</p>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="fw-semibold text-primary-green">Goal Progress</span>
+                                            <span class="text-muted">85%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-custom w-100" onclick="navigate('program-detail')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PROGRAM DETAIL PAGE ================= -->
+        <div id="view-program-detail" class="page-view">
+            <div class="page-banner" style="background: linear-gradient(rgba(20, 108, 67, 0.8), rgba(20, 108, 67, 0.8)), url('https://images.unsplash.com/photo-1611273426858-450d8e8155f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;">
+                <div class="container reveal">
+                    <span class="badge bg-light text-primary-green mb-3 px-3 py-2" style="font-size: 1rem;">Nature & Forest</span>
+                    <h1 class="banner-title">Mass Reforestation Initiative</h1>
+                    <p class="lead max-w-lg mx-auto">Restoring Earth's lungs, one tree at a time.</p>
+                </div>
+            </div>
+
+            <section class="section-padding">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-8 reveal">
+                            <button class="btn btn-outline-secondary mb-4" onclick="navigate('programs')"><i class="bi bi-arrow-left me-2"></i>Back to Programs</button>
+                            
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Forest Detail" class="img-fluid rounded-4 mb-5 w-100 shadow-sm">
+                            
+                            <div class="article-content">
+                                <h2>The Challenge of Deforestation</h2>
+                                <p>Deforestation continues to be one of the leading causes of global climate change, habitat loss, and disruption of local water cycles. Every year, millions of hectares of forest are cleared for agricultural expansion, logging, and urban development. This not only destroys the natural habitat of countless species but also releases massive amounts of stored carbon dioxide into the atmosphere, accelerating the greenhouse effect.</p>
+                                
+                                <h3>Our Strategic Approach</h3>
+                                <p>Our Mass Reforestation Initiative is not just about planting trees; it is about restoring entire ecosystems. We work closely with local communities, indigenous groups, and scientific experts to ensure that we plant native species in the right locations at the right time. Our approach includes:</p>
+                                <ul>
+                                    <li><strong>Site Assessment:</strong> Conducting rigorous soil and climate analysis before selecting plantation sites.</li>
+                                    <li><strong>Community Engagement:</strong> Providing fair wages and training to local residents to manage and protect the nurseries and young forests.</li>
+                                    <li><strong>Long-term Monitoring:</strong> Utilizing drone technology and satellite imagery to track the growth and health of our planted forests over decades.</li>
+                                </ul>
+
+                                <h3>Expected Impact by 2030</h3>
+                                <p>By the year 2030, this program aims to plant over 50 million trees across degraded landscapes in South America, Southeast Asia, and Sub-Saharan Africa. The ecological benefits will be immense: capturing approximately 1 million tons of CO2 annually, restoring vital watersheds, and bringing back biodiversity to regions that have suffered severe ecological decline.</p>
+                                
+                                <div class="bg-light-green p-4 rounded-3 mt-5">
+                                    <h4 class="fw-bold text-primary-green mb-3">Get Involved</h4>
+                                    <p class="mb-4">You can support this crucial initiative by volunteering for our local planting days, or by making a contribution to sponsor a hectare of new forest.</p>
+                                    <button class="btn btn-custom" onclick="navigate('contact')">Contact Us to Join</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="col-lg-4 reveal">
+                            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-4">Program Statistics</h5>
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="text-muted">Trees Planted</span>
+                                            <span class="fw-bold">12,500,000</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between text-sm mb-1">
+                                            <span class="text-muted">Volunteers</span>
+                                            <span class="fw-bold">45,000</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card border-0 shadow-sm rounded-4">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-4">Share This Program</h5>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-secondary w-100"><i class="bi bi-facebook"></i></button>
+                                        <button class="btn btn-outline-secondary w-100"><i class="bi bi-twitter-x"></i></button>
+                                        <button class="btn btn-outline-secondary w-100"><i class="bi bi-linkedin"></i></button>
+                                        <button class="btn btn-outline-secondary w-100"><i class="bi bi-link-45deg"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ARTICLES PAGE ================= -->
+        <div id="view-articles" class="page-view">
+            <div class="page-banner">
+                <div class="container reveal">
+                    <h1 class="banner-title">Environmental Insights</h1>
+                    <p class="lead max-w-lg mx-auto">Read the latest articles, research summaries, and news about global sustainability efforts.</p>
+                </div>
+            </div>
+
+            <section class="section-padding bg-light">
+                <div class="container">
+                    <!-- Search Bar -->
+                    <div class="row justify-content-center mb-5 reveal">
+                        <div class="col-md-8">
+                            <div class="input-group input-group-lg shadow-sm rounded-3 overflow-hidden">
+                                <span class="input-group-text bg-white border-0 text-muted"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control border-0" id="articleSearch" placeholder="Search articles by title or keyword..." onkeyup="filterArticles()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4" id="articlesGrid">
+                        <!-- Article 1 -->
+                        <div class="col-lg-4 col-md-6 article-item reveal">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Forest">
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-3 text-muted small">
+                                        <span><i class="bi bi-calendar me-1"></i> May 10, 2026</span>
+                                        <span><i class="bi bi-person me-1"></i> Sarah Jenkins</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold article-title">The Role of Ancient Forests in Carbon Sequestration</h5>
+                                    <p class="card-text text-muted mb-4 flex-grow-1">Ancient, old-growth forests store significantly more carbon than newly planted forests. Understanding their role is vital for climate policy.</p>
+                                    <button class="btn btn-outline-custom w-100 mt-auto" onclick="navigate('article-detail')">Read Full Article</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Article 2 -->
+                        <div class="col-lg-4 col-md-6 article-item reveal">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Wind Turbines">
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-3 text-muted small">
+                                        <span><i class="bi bi-calendar me-1"></i> May 02, 2026</span>
+                                        <span><i class="bi bi-person me-1"></i> Dr. Alan Reed</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold article-title">Advancements in Offshore Wind Technology</h5>
+                                    <p class="card-text text-muted mb-4 flex-grow-1">New turbine designs are allowing for deeper offshore installations, unlocking massive amounts of consistent renewable energy.</p>
+                                    <button class="btn btn-outline-custom w-100 mt-auto" onclick="navigate('article-detail')">Read Full Article</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Article 3 -->
+                        <div class="col-lg-4 col-md-6 article-item reveal">
+                            <div class="custom-card card">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Sustainable Lifestyle">
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-3 text-muted small">
+                                        <span><i class="bi bi-calendar me-1"></i> April 28, 2026</span>
+                                        <span><i class="bi bi-person me-1"></i> Emma Liu</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold article-title">10 Practical Steps to a Zero-Waste Lifestyle</h5>
+                                    <p class="card-text text-muted mb-4 flex-grow-1">Transitioning to a zero-waste lifestyle doesn't happen overnight. Here is a practical guide to reducing your household footprint step by step.</p>
+                                    <button class="btn btn-outline-custom w-100 mt-auto" onclick="navigate('article-detail')">Read Full Article</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="mt-5 reveal" aria-label="Article navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link bg-primary-green border-primary-green" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link text-primary-green" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link text-primary-green" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link text-primary-green" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ARTICLE DETAIL PAGE ================= -->
+        <div id="view-article-detail" class="page-view">
+            <div class="page-banner" style="padding: 180px 0 100px 0;">
+                <div class="container reveal">
+                    <span class="badge bg-light text-primary-green mb-3 px-3 py-2" style="font-size: 1rem;">Climate Change</span>
+                    <h1 class="banner-title" style="font-size: 2.5rem;">The Role of Ancient Forests in Carbon Sequestration</h1>
+                    <div class="d-flex justify-content-center align-items-center gap-4 text-white mt-4">
+                        <span><i class="bi bi-person-circle me-2"></i> Sarah Jenkins</span>
+                        <span><i class="bi bi-calendar me-2"></i> May 10, 2026</span>
+                        <span><i class="bi bi-clock me-2"></i> 6 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section-padding">
+                <div class="container">
+                    <div class="row justify-content-center g-5">
+                        <div class="col-lg-8 reveal">
+                            <button class="btn btn-outline-secondary mb-4" onclick="navigate('articles')"><i class="bi bi-arrow-left me-2"></i>Back to Articles</button>
+                            
+                            <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Forest Detail" class="img-fluid rounded-4 mb-5 w-100 shadow-sm">
+                            
+                            <div class="article-content">
+                                <p class="lead fw-normal mb-5 text-muted">While tree planting initiatives are crucial for combating climate change, scientific research increasingly points to the irreplaceable value of protecting existing old-growth forests. These complex ecosystems represent natural carbon sinks that have developed over centuries.</p>
+                                
+                                <h2>Understanding Carbon Sinks</h2>
+                                <p>A carbon sink is any reservoir, natural or otherwise, that accumulates and stores some carbon-containing chemical compound for an indefinite period. Forests are among the most effective carbon sinks on Earth. However, not all forests are created equal in their carbon-storing capacity.</p>
+                                <p>Young trees grow rapidly and sequester carbon quickly during their growth phase. But mature, ancient forests hold massive amounts of carbon not just in the massive trunks and canopies, but significantly within the complex soil network and root systems beneath the surface.</p>
+                                
+                                <blockquote class="blockquote bg-light p-4 rounded-3 border-start border-4 border-success my-4 shadow-sm">
+                                    <p class="mb-0 font-italic text-dark">"Protecting a 500-year-old tree does more for immediate climate mitigation than planting 500 new saplings today. We need both, but protection must come first."</p>
+                                </blockquote>
+
+                                <h3>The Soil Deep Connection</h3>
+                                <p>Recent ecological studies have highlighted the role of mycorrhizal fungi networks—often called the "Wood Wide Web". These fungal networks, which are highly developed in ancient forests, lock carbon deep into the soil structure where it can remain undisturbed for millennia.</p>
+                                <p>When old-growth forests are logged, not only is the carbon from the trees released, but the soil structure is disrupted, causing rapid oxidation and release of the stored subterranean carbon. Replacing these forests with monoculture plantations does not recreate this complex, carbon-dense underground ecosystem.</p>
+
+                                <h3>Call to Action for Policymakers</h3>
+                                <p>Global environmental policy must shift from focusing purely on "number of trees planted" to establishing stringent protections for remaining ancient woodlands. Sustainable forestry practices must be strictly enforced, and indigenous land rights—often the most effective protectors of old-growth ecosystems—must be legally recognized and supported globally.</p>
+                            </div>
+                            
+                            <!-- Share -->
+                            <div class="mt-5 pt-4 border-top">
+                                <h5 class="fw-bold mb-3">Share this Article</h5>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-primary"><i class="bi bi-facebook me-2"></i>Share</button>
+                                    <button class="btn btn-outline-dark"><i class="bi bi-twitter-x me-2"></i>Post</button>
+                                    <button class="btn btn-outline-info"><i class="bi bi-linkedin me-2"></i>Share</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="col-lg-4 reveal">
+                            <div class="card border-0 shadow-sm rounded-4 mb-4 bg-light">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-4">Categories</h5>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-3"><a href="#" class="text-decoration-none text-dark d-flex justify-content-between">Climate Change <span class="badge bg-secondary rounded-pill">12</span></a></li>
+                                        <li class="mb-3"><a href="#" class="text-decoration-none text-dark d-flex justify-content-between">Green Energy <span class="badge bg-secondary rounded-pill">8</span></a></li>
+                                        <li class="mb-3"><a href="#" class="text-decoration-none text-dark d-flex justify-content-between">Sustainable Lifestyle <span class="badge bg-secondary rounded-pill">15</span></a></li>
+                                        <li class="mb-3"><a href="#" class="text-decoration-none text-dark d-flex justify-content-between">Waste Management <span class="badge bg-secondary rounded-pill">6</span></a></li>
+                                        <li><a href="#" class="text-decoration-none text-dark d-flex justify-content-between">Ocean Conservation <span class="badge bg-secondary rounded-pill">9</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="card border-0 shadow-sm rounded-4">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-4">Related Articles</h5>
+                                    
+                                    <div class="d-flex mb-3 cursor-pointer" onclick="navigate('article-detail')">
+                                        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover;">
+                                        <div class="ms-3">
+                                            <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.9rem;">Advancements in Offshore Wind</h6>
+                                            <span class="text-muted small">May 02, 2026</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex cursor-pointer" onclick="navigate('article-detail')">
+                                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover;">
+                                        <div class="ms-3">
+                                            <h6 class="fw-bold mb-1 text-dark" style="font-size: 0.9rem;">Steps to Zero-Waste</h6>
+                                            <span class="text-muted small">April 28, 2026</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= CONTACT PAGE ================= -->
+        <div id="view-contact" class="page-view">
+            <div class="page-banner">
+                <div class="container reveal">
+                    <h1 class="banner-title">Get in Touch</h1>
+                    <p class="lead max-w-lg mx-auto">Have questions, want to volunteer, or discuss a partnership? We would love to hear from you.</p>
+                </div>
+            </div>
+
+            <section class="section-padding">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-7 reveal">
+                            <h2 class="fw-bold mb-4">Send Us a Message</h2>
+                            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label fw-medium">Full Name</label>
+                                        <input type="text" class="form-control form-control-lg bg-light" id="name" required>
+                                        <div class="invalid-feedback">Please provide your name.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label fw-medium">Email Address</label>
+                                        <input type="email" class="form-control form-control-lg bg-light" id="email" required>
+                                        <div class="invalid-feedback">Please provide a valid email address.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="subject" class="form-label fw-medium">Subject</label>
+                                        <select class="form-select form-select-lg bg-light" id="subject" required>
+                                            <option value="" selected disabled>Select a subject...</option>
+                                            <option value="volunteer">Volunteer Application</option>
+                                            <option value="partnership">Partnership Inquiry</option>
+                                            <option value="general">General Question</option>
+                                            <option value="donation">Donation Information</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a subject.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label fw-medium">Message</label>
+                                        <textarea class="form-control form-control-lg bg-light" id="message" rows="5" required></textarea>
+                                        <div class="invalid-feedback">Please enter your message.</div>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button type="submit" class="btn btn-custom btn-lg w-100">Send Message</button>
+                                    </div>
+                                </div>
+                                <div id="formSuccess" class="alert alert-success mt-4 d-none" role="alert">
+                                    <i class="bi bi-check-circle-fill me-2"></i> Thank you! Your message has been sent successfully. We will get back to you shortly.
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="col-lg-5 reveal">
+                            <div class="contact-info-card shadow-sm">
+                                <h3 class="fw-bold mb-4 text-primary-green">Headquarters</h3>
+                                <div class="d-flex mb-4">
+                                    <i class="bi bi-geo-alt-fill fs-4 text-primary-green me-3"></i>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Location</h5>
+                                        <p class="text-muted mb-0">123 Eco Boulevard, Green District<br>New York, NY 10001, USA</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <i class="bi bi-envelope-fill fs-4 text-primary-green me-3"></i>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Email Us</h5>
+                                        <p class="text-muted mb-0">contact@ecofuture.org<br>partnerships@ecofuture.org</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-5">
+                                    <i class="bi bi-telephone-fill fs-4 text-primary-green me-3"></i>
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Call Us</h5>
+                                        <p class="text-muted mb-0">+1 (555) 123-4567<br>Mon-Fri, 9am - 5pm EST</p>
+                                    </div>
+                                </div>
+
+                                <h4 class="fw-bold mb-3">Connect With Us</h4>
+                                <div class="d-flex gap-3">
+                                    <a href="#" class="btn btn-primary rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-facebook"></i></a>
+                                    <a href="#" class="btn btn-info text-white rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-twitter-x"></i></a>
+                                    <a href="#" class="btn btn-danger rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-instagram"></i></a>
+                                    <a href="#" class="btn btn-dark rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map and FAQ -->
+            <section class="section-padding bg-light">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-6 reveal">
+                            <h2 class="fw-bold mb-4">Frequently Asked Questions</h2>
+                            <div class="accordion" id="faqAccordion">
+                                <div class="accordion-item border-0 shadow-sm mb-3 rounded-3 overflow-hidden">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button fw-bold text-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                            How can I volunteer for local programs?
+                                        </button>
+                                    </h2>
+                                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body text-muted">
+                                            You can sign up directly through our Programs page. Simply find an initiative near your location, click 'View Details', and use the contact form to express your interest in volunteering.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0 shadow-sm mb-3 rounded-3 overflow-hidden">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed fw-bold text-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                            Where do my donations go?
+                                        </button>
+                                    </h2>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body text-muted">
+                                            100% of public donations go directly to funding our environmental initiatives, such as purchasing saplings for reforestation, funding ocean cleanup technology, and supporting educational materials for schools. Administrative costs are covered by our corporate partners.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0 shadow-sm mb-3 rounded-3 overflow-hidden">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed fw-bold text-dark bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                            Do you partner with corporations?
+                                        </button>
+                                    </h2>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body text-muted">
+                                            Yes, we offer comprehensive corporate sustainability consulting and partnership programs. Please select 'Partnership Inquiry' in the contact form above, and our corporate liaison will reach out to you.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 reveal">
+                            <div class="rounded-4 overflow-hidden shadow-sm h-100" style="min-height: 300px;">
+                                <!-- Placeholder for Google Maps iframe -->
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m3!1d193595.25279998186!2d-74.14448766114227!3d40.69763123340578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4">
+                    <h4 class="fw-bold mb-4 d-flex align-items-center gap-2">
+                        <i class="bi bi-globe-americas"></i> EcoFuture
+                    </h4>
+                    <p class="text-white-50 pe-4">Dedicated to building a sustainable future through actionable programs, education, and global community engagement. Protecting our planet, together.</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="fw-bold mb-4">Quick Links</h5>
+                    <a href="#" class="footer-link" onclick="navigate('home')">Home</a>
+                    <a href="#" class="footer-link" onclick="navigate('programs')">Programs</a>
+                    <a href="#" class="footer-link" onclick="navigate('articles')">Articles</a>
+                    <a href="#" class="footer-link" onclick="navigate('contact')">Contact Us</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-4">Our Focus</h5>
+                    <a href="#" class="footer-link" onclick="navigate('programs')">Climate Change</a>
+                    <a href="#" class="footer-link" onclick="navigate('programs')">Renewable Energy</a>
+                    <a href="#" class="footer-link" onclick="navigate('programs')">Ocean Conservation</a>
+                    <a href="#" class="footer-link" onclick="navigate('programs')">Reforestation</a>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-4">Follow Us</h5>
+                    <div class="d-flex">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-4 mt-4 text-center text-white-50">
+                <p class="mb-0">&copy; 2026 EcoFuture Organization. All Rights Reserved. Designed for a Sustainable World.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Single Page App Navigation Logic
+        function navigate(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Show target view
+            const targetView = document.getElementById('view-' + viewId);
+            if(targetView) {
+                targetView.classList.add('active');
+            }
+
+            // Update Navbar Active State
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === viewId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Re-trigger intersection observer for the new view
+            setTimeout(() => {
+                const reveals = document.querySelectorAll('.reveal');
+                reveals.forEach(reveal => {
+                    reveal.classList.remove('active');
+                });
+                revealElements();
+            }, 100);
+            
+            // Close mobile navbar if open
+            const navbarCollapse = document.getElementById('navbarNav');
+            if(navbarCollapse.classList.contains('show')) {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                bsCollapse.hide();
+            }
+        }
+
+        // Scroll Reveal Animation (Intersection Observer alternative)
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealElements);
+        // Initial check
+        document.addEventListener("DOMContentLoaded", revealElements);
+
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 2px 15px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // Program Filtering Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const programItems = document.querySelectorAll('.program-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active from all
+                    filterBtns.forEach(b => {
+                        b.classList.remove('btn-custom');
+                        b.classList.add('btn-outline-custom');
+                    });
+                    // Add active to clicked
+                    btn.classList.add('btn-custom');
+                    btn.classList.remove('btn-outline-custom');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    programItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+
+        // Article Search Logic
+        function filterArticles() {
+            const input = document.getElementById('articleSearch').value.toLowerCase();
+            const articles = document.querySelectorAll('.article-item');
+
+            articles.forEach(article => {
+                const title = article.querySelector('.article-title').innerText.toLowerCase();
+                if (title.includes(input)) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+
+        // Form Validation & Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('contactForm');
+            
+            if (!form.checkValidity()) {
+                event.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            // Simulate form submission
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                form.classList.remove('was-validated');
+                form.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+                
+                const successMsg = document.getElementById('formSuccess');
+                successMsg.classList.remove('d-none');
+                
+                setTimeout(() => {
+                    successMsg.classList.add('d-none');
+                }, 5000);
+            }, 1500);
+        }
+
+        // Simple Toast for Newsletter
+        function showToast() {
+            alert('Thank you for subscribing to our newsletter! (Mock functionality)');
+            document.querySelector('.bg-light-green form').reset();
+        }
+
+        // Initialize first view
+        navigate('home');
+
+    </script>
+</body>
+</html>

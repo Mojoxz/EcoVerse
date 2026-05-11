@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programs - EcoVerse</title>
+  <meta name="description" content="Explore EcoVerse's sustainability programs: reforestation, zero-waste, clean energy, education, urban farming, and ocean conservation." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="eco-navbar scrolled" id="ecoNavbar">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="../index.html" class="nav-brand" style="color:var(--green-dark);">EcoVerse</a>
+        <button class="navbar-toggler d-lg-none" id="navbarToggler" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="d-none d-lg-flex align-items-center gap-2" id="navMenu">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="programs.html" class="nav-link active">Programs</a>
+          <a href="articles.html" class="nav-link">Articles</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="contact.html" class="btn-eco btn-eco-primary ms-3" style="border-radius:100px;font-size:.82rem;">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner" style="margin-top:72px;">
+    <div class="banner-bg" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600&auto=format&fit=crop&q=85');"></div>
+    <div class="container">
+      <div class="banner-content">
+        <ul class="breadcrumb-eco">
+          <li><a href="../index.html">Home</a></li>
+          <li>Programs</li>
+        </ul>
+        <span class="section-label" style="color:var(--green-light);">What We Do</span>
+        <h1>Sustainability Programs</h1>
+        <p>From forest restoration to clean energy — our programs address the full spectrum of environmental challenges with evidence-based, community-centered approaches.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER & PROGRAMS -->
+  <section class="section-pad bg-off-white">
+    <div class="container">
+      <div class="row align-items-center mb-5 g-3">
+        <div class="col-lg-7">
+          <span class="section-label">All Programs</span>
+          <h2>Browse by Category</h2>
+          <div class="divider-line"></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="filter-tabs justify-content-lg-end">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="forest">Forest</button>
+            <button class="filter-btn" data-filter="waste">Waste</button>
+            <button class="filter-btn" data-filter="energy">Energy</button>
+            <button class="filter-btn" data-filter="education">Education</button>
+            <button class="filter-btn" data-filter="urban">Urban</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="programsGrid">
+
+        <!-- Program 1 -->
+        <div class="col-md-6 col-lg-4 fade-in">
+          <div class="program-card" data-category="forest">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700&auto=format&fit=crop&q=80" alt="Reforestation" />
+              <span class="prog-category">Forest</span>
+            </div>
+            <div class="prog-body">
+              <h3>Forest Restoration Initiative</h3>
+              <p>Our flagship reforestation program works hand-in-hand with indigenous communities and local landowners to restore native forest ecosystems across degraded land in Borneo and Sumatra. Using only endemic species and traditional agroforestry knowledge, we rebuild functioning ecosystems — not just tree counts.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Trees Planted</span><span>78%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="78"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Area Restored</span><span>64%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="64"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="col-md-6 col-lg-4 fade-in delay-1">
+          <div class="program-card" data-category="waste">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700&auto=format&fit=crop&q=80" alt="Recycling" />
+              <span class="prog-category">Waste</span>
+            </div>
+            <div class="prog-body">
+              <h3>Zero-Waste Community Program</h3>
+              <p>Working directly with municipalities and 2,400+ households across East Java, this program designs comprehensive waste reduction systems. We implement organic composting, material recovery facilities, informal sector integration, and educational campaigns that shift behavior at the community level.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Waste Diverted</span><span>82%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="82"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Households Reached</span><span>70%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="70"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="col-md-6 col-lg-4 fade-in delay-2">
+          <div class="program-card" data-category="energy">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&auto=format&fit=crop&q=80" alt="Solar Energy" />
+              <span class="prog-category">Energy</span>
+            </div>
+            <div class="prog-body">
+              <h3>Clean Energy Access Program</h3>
+              <p>EcoVerse installs solar microgrids and promotes clean energy adoption in remote, off-grid rural communities throughout Eastern Indonesia. By eliminating diesel generators and kerosene lamps, we reduce emissions, lower household energy costs, and enable productive economic activities after dark.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Villages Electrified</span><span>91%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="91"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>CO2 Reduction</span><span>76%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="76"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 4 -->
+        <div class="col-md-6 col-lg-4 fade-in">
+          <div class="program-card" data-category="education">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=700&auto=format&fit=crop&q=80" alt="Environmental Education" />
+              <span class="prog-category">Education</span>
+            </div>
+            <div class="prog-body">
+              <h3>Green Schools Initiative</h3>
+              <p>Our environmental education program reaches 350+ schools and 85,000+ students annually. We offer curriculum integration, teacher training, school garden programs, and eco-audit toolkits that empower the next generation to think and act as environmental stewards from an early age.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Schools Enrolled</span><span>87%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="87"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Curriculum Coverage</span><span>65%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="65"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 5 -->
+        <div class="col-md-6 col-lg-4 fade-in delay-1">
+          <div class="program-card" data-category="waste">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700&auto=format&fit=crop&q=80" alt="Plastic Reduction" />
+              <span class="prog-category">Waste</span>
+            </div>
+            <div class="prog-body">
+              <h3>Plastic-Free Coastlines</h3>
+              <p>A collaborative effort between EcoVerse, coastal municipalities, and local fishing communities to eliminate single-use plastic from Indonesia's beaches and marine environments. The program combines clean-up operations with advocacy for extended producer responsibility legislation.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Plastic Collected</span><span>69%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="69"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Policy Adoption</span><span>45%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="45"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 6 -->
+        <div class="col-md-6 col-lg-4 fade-in delay-2">
+          <div class="program-card" data-category="urban">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&auto=format&fit=crop&q=80" alt="Urban Farming" />
+              <span class="prog-category">Urban</span>
+            </div>
+            <div class="prog-body">
+              <h3>Urban Agriculture Network</h3>
+              <p>Transforming unused urban spaces — rooftops, vacant lots, and community parks — into productive gardens. Our Urban Agriculture Network connects city farmers, provides training in organic growing and composting, and builds local food systems that reduce transport emissions and food insecurity simultaneously.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Plots Active</span><span>73%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="73"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Yield Target</span><span>58%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="58"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 7 -->
+        <div class="col-md-6 col-lg-4 fade-in">
+          <div class="program-card" data-category="forest">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=700&auto=format&fit=crop&q=80" alt="Ocean Conservation" />
+              <span class="prog-category">Forest</span>
+            </div>
+            <div class="prog-body">
+              <h3>Mangrove Restoration Project</h3>
+              <p>Mangroves are among the most carbon-rich ecosystems on Earth. Our mangrove restoration project has replanted over 2 million mangrove seedlings across 14 coastal sites in Java, Bali, and Sulawesi, protecting shorelines from erosion while creating vital nursery habitats for marine life.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Seedlings Planted</span><span>94%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="94"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Survival Rate</span><span>81%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="81"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 8 -->
+        <div class="col-md-6 col-lg-4 fade-in delay-1">
+          <div class="program-card" data-category="energy">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=700&auto=format&fit=crop&q=80" alt="Wind Energy" />
+              <span class="prog-category">Energy</span>
+            </div>
+            <div class="prog-body">
+              <h3>Community Wind Energy Cooperative</h3>
+              <p>Small-scale wind turbines owned and operated by community cooperatives provide clean electricity to highland villages in Central Java and NTT. The cooperative model ensures that energy revenue stays within communities, funding schools, clinics, and further infrastructure investment.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Turbines Installed</span><span>56%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="56"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Revenue Generated</span><span>42%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="42"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program 9 -->
+        <div class="col-md-6 col-lg-4 fade-in delay-2">
+          <div class="program-card" data-category="education">
+            <div class="prog-img">
+              <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=700&auto=format&fit=crop&q=80" alt="Farmer Training" />
+              <span class="prog-category">Education</span>
+            </div>
+            <div class="prog-body">
+              <h3>Regenerative Farmers Training</h3>
+              <p>Conventional agriculture is responsible for up to 24% of global greenhouse gas emissions. This program trains smallholder farmers in regenerative agriculture practices — cover cropping, no-till farming, biochar application, and agroforestry — that simultaneously improve yields and sequester carbon in soils.</p>
+              <div class="prog-progress">
+                <div class="prog-progress-label"><span>Farmers Trained</span><span>79%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="79"></div></div>
+              </div>
+              <div class="prog-progress mt-2">
+                <div class="prog-progress-label"><span>Soil Health Improved</span><span>67%</span></div>
+                <div class="progress"><div class="progress-bar" data-width="67"></div></div>
+              </div>
+              <a href="program-detail.html" class="btn-eco btn-eco-primary mt-4" style="font-size:.83rem;">View Details</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h2>Ready to Make an Impact?</h2>
+          <p>Join over 18,000 volunteers and partners contributing to measurable environmental change across Indonesia and Southeast Asia.</p>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <a href="contact.html" class="btn-eco btn-eco-white me-2">Volunteer</a>
+          <a href="contact.html" class="btn-eco btn-eco-outline" style="border-color:rgba(255,255,255,.5);color:var(--white);">Partner With Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="eco-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">EcoVerse</span>
+          <p class="footer-desc">A nonprofit organization dedicated to environmental conservation, sustainable development, and climate action across Southeast Asia and beyond.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Programs</p>
+          <ul class="footer-links">
+            <li><a href="#">Reforestation</a></li>
+            <li><a href="#">Zero Waste</a></li>
+            <li><a href="#">Clean Energy</a></li>
+            <li><a href="#">Education</a></li>
+            <li><a href="#">Urban Farming</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Resources</p>
+          <ul class="footer-links">
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="#">Annual Reports</a></li>
+            <li><a href="#">Media Kit</a></li>
+            <li><a href="#">Volunteer Guide</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-heading">Contact</p>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Jl. Lingkungan Hijau No. 12, Surabaya, East Java 60271</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>hello@ecoverse.org</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+62 31 5678 9100</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <span>2025 EcoVerse. All rights reserved.</span>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,.38);">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,.38);">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Fix filter for programs page
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const filter = this.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('#programsGrid .col-md-6').forEach(col => {
+          const card = col.querySelector('[data-category]');
+          if (!card) return;
+          col.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

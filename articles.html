@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles - EcoVerse</title>
+  <meta name="description" content="Read the latest articles on climate change, green energy, sustainable lifestyle, waste management, and ocean conservation from EcoVerse." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="eco-navbar scrolled" id="ecoNavbar">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="../index.html" class="nav-brand" style="color:var(--green-dark);">EcoVerse</a>
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="programs.html" class="nav-link">Programs</a>
+          <a href="articles.html" class="nav-link active">Articles</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="contact.html" class="btn-eco btn-eco-primary ms-3" style="border-radius:100px;font-size:.82rem;">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner" style="margin-top:72px;">
+    <div class="banner-bg" style="background-image:url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&auto=format&fit=crop&q=85');"></div>
+    <div class="container">
+      <div class="banner-content">
+        <ul class="breadcrumb-eco">
+          <li><a href="../index.html">Home</a></li>
+          <li>Articles</li>
+        </ul>
+        <span class="section-label" style="color:var(--green-light);">Knowledge Hub</span>
+        <h1>Environmental Articles</h1>
+        <p>In-depth coverage of climate science, sustainability policy, conservation breakthroughs, and practical guides for greener living.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH & FILTERS -->
+  <section class="section-pad-sm bg-white" style="border-bottom:1px solid var(--gray-200);">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-5">
+          <div class="search-bar-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="articleSearch" placeholder="Search articles..." />
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="filter-tabs justify-content-lg-end">
+            <button class="filter-btn active" data-filter="all">All Topics</button>
+            <button class="filter-btn" data-filter="climate">Climate</button>
+            <button class="filter-btn" data-filter="energy">Green Energy</button>
+            <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+            <button class="filter-btn" data-filter="waste">Waste</button>
+            <button class="filter-btn" data-filter="ocean">Ocean</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES GRID -->
+  <section class="section-pad bg-off-white">
+    <div class="container">
+
+      <div id="noResults" class="no-results">
+        <i class="fa-solid fa-magnifying-glass" style="font-size:2.5rem;color:var(--gray-400);margin-bottom:1rem;display:block;"></i>
+        <h4>No articles found</h4>
+        <p>Try different search terms or browse all topics.</p>
+      </div>
+
+      <div class="row g-4" id="articlesGrid">
+
+        <div class="col-md-6 col-lg-4 fade-in">
+          <div class="article-card" data-article="The Tipping Points We Cannot Afford to Cross" data-category="climate">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&auto=format&fit=crop&q=80" alt="Climate" /></div>
+            <div class="art-body">
+              <span class="card-tag">Climate Change</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> March 15, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Dr. Amir Hasan</span>
+              </div>
+              <h4>The Tipping Points We Cannot Afford to Cross</h4>
+              <p>Scientists have identified nine planetary tipping points that, once crossed, could trigger irreversible cascades of climate change. Understanding these thresholds is critical for designing effective and timely climate policy at every scale of governance.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in delay-1">
+          <div class="article-card" data-article="Solar Power Is Now the Cheapest Energy Source in History" data-category="energy">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600&auto=format&fit=crop&q=80" alt="Solar" /></div>
+            <div class="art-body">
+              <span class="card-tag">Green Energy</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> April 2, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Maya Sari</span>
+              </div>
+              <h4>Solar Power Is Now the Cheapest Energy Source in History</h4>
+              <p>The levelized cost of solar electricity has fallen by over 90% in a decade. This structural shift is reshaping global energy markets, displacing coal and gas at unprecedented speed, and opening access to power for millions of off-grid households worldwide.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in delay-2">
+          <div class="article-card" data-article="How to Reduce Your Carbon Footprint by 50% This Year" data-category="lifestyle">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&auto=format&fit=crop&q=80" alt="Sustainable Living" /></div>
+            <div class="art-body">
+              <span class="card-tag">Sustainable Lifestyle</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> April 18, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Reza Pratama</span>
+              </div>
+              <h4>How to Reduce Your Carbon Footprint by 50% This Year</h4>
+              <p>Individual action complements systemic change. This evidence-based guide outlines the highest-impact steps any household can take — from shifting dietary choices to eliminating unnecessary air travel — to dramatically reduce its environmental impact this year.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in">
+          <div class="article-card" data-article="The Circular Economy: Beyond Recycling" data-category="waste">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&auto=format&fit=crop&q=80" alt="Circular Economy" /></div>
+            <div class="art-body">
+              <span class="card-tag">Waste Management</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> May 5, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Lina Kusuma</span>
+              </div>
+              <h4>The Circular Economy: Beyond Recycling</h4>
+              <p>Recycling alone cannot solve the waste crisis. The circular economy model — which redesigns products and systems to eliminate waste entirely — represents a fundamental rethinking of how we produce, consume, and value materials throughout their lifecycle.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in delay-1">
+          <div class="article-card" data-article="Indonesia Coral Triangle Faces Accelerating Bleaching" data-category="ocean">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&auto=format&fit=crop&q=80" alt="Coral Reef" /></div>
+            <div class="art-body">
+              <span class="card-tag">Ocean Conservation</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> May 12, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Dr. Rania Dewi</span>
+              </div>
+              <h4>Indonesia's Coral Triangle Faces Accelerating Bleaching</h4>
+              <p>New monitoring data from the Coral Triangle Initiative reveals that bleaching events have doubled in frequency over the past five years. Scientists warn that without aggressive emission reductions, up to 90% of the region's reefs could be lost by 2050.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in delay-2">
+          <div class="article-card" data-article="Plant-Based Diets and Climate Science" data-category="lifestyle">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=80" alt="Plant Diet" /></div>
+            <div class="art-body">
+              <span class="card-tag">Sustainable Lifestyle</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> May 22, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Wulandari T.</span>
+              </div>
+              <h4>What the Science Says About Plant-Based Diets and Climate</h4>
+              <p>Food systems account for roughly one-third of global greenhouse gas emissions. A comprehensive meta-analysis of 57 studies finds that shifting to plant-rich diets could reduce food-related emissions by up to 73% — making dietary change one of the most powerful tools available to individuals.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in">
+          <div class="article-card" data-article="Green Hydrogen: Hype or Hope?" data-category="energy">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&auto=format&fit=crop&q=80" alt="Hydrogen Energy" /></div>
+            <div class="art-body">
+              <span class="card-tag">Green Energy</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> June 3, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Ahmad Ferdiansyah</span>
+              </div>
+              <h4>Green Hydrogen: Hype or Legitimate Climate Solution?</h4>
+              <p>Green hydrogen produced from renewable-powered electrolysis has attracted enormous investment and policy attention. But critics point to efficiency losses and high costs. We examine the current state of the technology and the sectors where it genuinely has no cleaner alternative.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in delay-1">
+          <div class="article-card" data-article="Jakarta's Flood Crisis Climate Change Adaptation" data-category="climate">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1548586196-aa5803b77379?w=600&auto=format&fit=crop&q=80" alt="Flooding" /></div>
+            <div class="art-body">
+              <span class="card-tag">Climate Change</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> June 17, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Budi Santoso</span>
+              </div>
+              <h4>Jakarta's Flood Crisis and the Case for Climate Adaptation</h4>
+              <p>Jakarta sinks up to 25 centimeters per year in some districts while simultaneously facing intensifying monsoon floods linked to climate change. The city's adaptive infrastructure program — green corridors, permeable pavements, restored mangrove buffers — offers lessons for vulnerable coastal cities globally.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 fade-in delay-2">
+          <div class="article-card" data-article="Microplastics in the Human Body: What We Know" data-category="ocean">
+            <div class="art-img"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&auto=format&fit=crop&q=80" alt="Microplastics" /></div>
+            <div class="art-body">
+              <span class="card-tag">Ocean Conservation</span>
+              <div class="art-meta">
+                <span><i class="fa-regular fa-calendar"></i> July 1, 2025</span>
+                <span><i class="fa-regular fa-user"></i> Dr. Sinta Purnama</span>
+              </div>
+              <h4>Microplastics in the Human Body: What the Science Currently Knows</h4>
+              <p>Microplastics have been detected in human blood, lungs, breast milk, and even the placenta. While the full health implications remain under investigation, a precautionary approach to reducing plastic consumption is increasingly supported by the emerging toxicological evidence base.</p>
+              <a href="article-detail.html" class="btn-eco btn-eco-outline mt-3" style="font-size:.8rem;padding:.5rem 1.1rem;">Read More</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+
+      <!-- PAGINATION -->
+      <div class="eco-pagination">
+        <button class="page-btn" data-page="prev"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="page-btn active" data-page="1">1</button>
+        <button class="page-btn" data-page="2">2</button>
+        <button class="page-btn" data-page="3">3</button>
+        <button class="page-btn" data-page="4">4</button>
+        <button class="page-btn" data-page="next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="eco-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">EcoVerse</span>
+          <p class="footer-desc">A nonprofit organization dedicated to environmental conservation, sustainable development, and climate action across Southeast Asia and beyond.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Programs</p>
+          <ul class="footer-links">
+            <li><a href="programs.html">Reforestation</a></li>
+            <li><a href="programs.html">Zero Waste</a></li>
+            <li><a href="programs.html">Clean Energy</a></li>
+            <li><a href="programs.html">Education</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Articles</p>
+          <ul class="footer-links">
+            <li><a href="#">Climate Change</a></li>
+            <li><a href="#">Green Energy</a></li>
+            <li><a href="#">Lifestyle</a></li>
+            <li><a href="#">Ocean</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-heading">Contact</p>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Jl. Lingkungan Hijau No. 12, Surabaya, East Java 60271</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>hello@ecoverse.org</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+62 31 5678 9100</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <span>2025 EcoVerse. All rights reserved.</span>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,.38);">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,.38);">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Article topic filter
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const filter = this.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('#articlesGrid .col-md-6').forEach(col => {
+          const card = col.querySelector('[data-category]');
+          if (!card) return;
+          col.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? '' : 'none';
+        });
+        const noResults = document.getElementById('noResults');
+        const visibleCols = [...document.querySelectorAll('#articlesGrid .col-md-6')].filter(c => c.style.display !== 'none');
+        noResults.classList.toggle('show', visibleCols.length === 0);
+      });
+    });
+  </script>
+</body>
+</html>

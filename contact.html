@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - EcoVerse</title>
+  <meta name="description" content="Get in touch with EcoVerse. Volunteer, partner, donate, or simply ask us anything about our sustainability programs." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="eco-navbar scrolled" id="ecoNavbar">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="../index.html" class="nav-brand" style="color:var(--green-dark);">EcoVerse</a>
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="programs.html" class="nav-link">Programs</a>
+          <a href="articles.html" class="nav-link">Articles</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+          <a href="contact.html" class="btn-eco btn-eco-primary ms-3" style="border-radius:100px;font-size:.82rem;">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner" style="margin-top:72px;">
+    <div class="banner-bg" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&auto=format&fit=crop&q=85');"></div>
+    <div class="container">
+      <div class="banner-content">
+        <ul class="breadcrumb-eco">
+          <li><a href="../index.html">Home</a></li>
+          <li>Contact</li>
+        </ul>
+        <span class="section-label" style="color:var(--green-light);">Reach Out</span>
+        <h1>Get in Touch</h1>
+        <p>Whether you want to volunteer, partner with us, donate, or simply learn more — our team is ready to connect with you.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT INFO CARDS -->
+  <section class="section-pad-sm bg-white" style="border-bottom:1px solid var(--gray-200);">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-lg-3 fade-in">
+          <div class="info-card">
+            <div class="ic-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h5>Office Address</h5>
+            <p>Jl. Lingkungan Hijau No. 12, Surabaya, East Java 60271, Indonesia</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 fade-in delay-1">
+          <div class="info-card">
+            <div class="ic-icon"><i class="fa-solid fa-phone"></i></div>
+            <h5>Phone</h5>
+            <p>+62 31 5678 9100<br />+62 812 3456 7890</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 fade-in delay-2">
+          <div class="info-card">
+            <div class="ic-icon"><i class="fa-solid fa-envelope"></i></div>
+            <h5>Email</h5>
+            <p>hello@ecoverse.org<br />programs@ecoverse.org</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 fade-in delay-3">
+          <div class="info-card">
+            <div class="ic-icon"><i class="fa-regular fa-clock"></i></div>
+            <h5>Office Hours</h5>
+            <p>Monday–Friday<br />08:00–17:00 WIB</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM + MAP -->
+  <section class="section-pad bg-off-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-7 fade-in-left">
+          <span class="section-label">Send a Message</span>
+          <h2>We Would Love to Hear from You</h2>
+          <div class="divider-line"></div>
+          <p class="mt-3 mb-4">Fill out the form below and a member of our team will respond within two business days. For urgent matters, please call our office directly.</p>
+          <div class="contact-form-wrap">
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label" for="contactName">Full Name</label>
+                    <input type="text" id="contactName" class="form-control-eco" placeholder="Your full name" />
+                    <span class="form-error" id="nameError"></span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label" for="contactEmail">Email Address</label>
+                    <input type="email" id="contactEmail" class="form-control-eco" placeholder="you@example.com" />
+                    <span class="form-error" id="emailError"></span>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label" for="contactSubject">Subject</label>
+                    <select id="contactSubject" class="form-control-eco">
+                      <option value="">Select a subject...</option>
+                      <option value="Volunteer Inquiry">Volunteer Inquiry</option>
+                      <option value="Partnership Proposal">Partnership Proposal</option>
+                      <option value="Donation">Donation</option>
+                      <option value="Media Inquiry">Media Inquiry</option>
+                      <option value="General Question">General Question</option>
+                      <option value="Program Information">Program Information</option>
+                    </select>
+                    <span class="form-error" id="subjectError"></span>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label" for="contactMessage">Message</label>
+                    <textarea id="contactMessage" class="form-control-eco" placeholder="Tell us what you have in mind..."></textarea>
+                    <span class="form-error" id="messageError"></span>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;">
+                    <input type="checkbox" id="privacyCheck" style="width:16px;height:16px;accent-color:var(--green-main);" />
+                    <label for="privacyCheck" style="font-size:.82rem;color:var(--gray-600);cursor:pointer;">I agree to EcoVerse's Privacy Policy and consent to being contacted regarding my inquiry.</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-eco btn-eco-primary w-100" style="justify-content:center;padding:1rem;">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-5 fade-in-right">
+          <span class="section-label">Our Location</span>
+          <h2>Find Us</h2>
+          <div class="divider-line"></div>
+          <p class="mt-3 mb-4">Our main office is located in Surabaya, East Java. We also have field offices in Jakarta, Bali, and Makassar.</p>
+          <div class="map-container mb-4">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.0!2d112.6520!3d-7.2575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf8381ac47f%3A0x37722bd3d78a37c5!2sSurabaya%2C%20East%20Java%2C%20Indonesia!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+              width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="EcoVerse Office Location">
+            </iframe>
+          </div>
+
+          <!-- Social Media -->
+          <div class="sidebar-card">
+            <p class="sidebar-heading">Follow Us</p>
+            <div class="d-flex flex-column gap-2">
+              <a href="#" style="display:flex;align-items:center;gap:.85rem;padding:.6rem .75rem;border-radius:var(--radius);border:1px solid var(--gray-200);color:var(--gray-800);font-size:.875rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.borderColor='var(--green-pale)';this.style.background='var(--green-soft)';" onmouseout="this.style.borderColor='var(--gray-200)';this.style.background='';">
+                <i class="fa-brands fa-instagram" style="color:#e1306c;font-size:1.1rem;width:20px;"></i> @ecoverse.id
+              </a>
+              <a href="#" style="display:flex;align-items:center;gap:.85rem;padding:.6rem .75rem;border-radius:var(--radius);border:1px solid var(--gray-200);color:var(--gray-800);font-size:.875rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.borderColor='var(--green-pale)';this.style.background='var(--green-soft)';" onmouseout="this.style.borderColor='var(--gray-200)';this.style.background='';">
+                <i class="fa-brands fa-twitter" style="color:#1a9bdf;font-size:1.1rem;width:20px;"></i> @EcoVerseOrg
+              </a>
+              <a href="#" style="display:flex;align-items:center;gap:.85rem;padding:.6rem .75rem;border-radius:var(--radius);border:1px solid var(--gray-200);color:var(--gray-800);font-size:.875rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.borderColor='var(--green-pale)';this.style.background='var(--green-soft)';" onmouseout="this.style.borderColor='var(--gray-200)';this.style.background='';">
+                <i class="fa-brands fa-linkedin-in" style="color:#0a66c2;font-size:1.1rem;width:20px;"></i> EcoVerse Indonesia
+              </a>
+              <a href="#" style="display:flex;align-items:center;gap:.85rem;padding:.6rem .75rem;border-radius:var(--radius);border:1px solid var(--gray-200);color:var(--gray-800);font-size:.875rem;font-weight:500;transition:var(--transition);" onmouseover="this.style.borderColor='var(--green-pale)';this.style.background='var(--green-soft)';" onmouseout="this.style.borderColor='var(--gray-200)';this.style.background='';">
+                <i class="fa-brands fa-youtube" style="color:#ff0000;font-size:1.1rem;width:20px;"></i> EcoVerse Channel
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section section-pad">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7 mx-auto">
+          <div class="text-center mb-5">
+            <span class="section-label">FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+            <div class="divider-line mx-auto"></div>
+            <p class="mt-3">Answers to the questions we hear most often. If yours is not here, please reach out directly.</p>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How can I volunteer with EcoVerse?
+              <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Volunteering with EcoVerse is straightforward. You can apply through our online volunteer portal, selecting the program area and location that best fits your skills and availability. We offer both short-term project-based opportunities and long-term field positions. All volunteers receive onboarding training, ongoing support from our team, and a certificate of contribution. We welcome people from all professional backgrounds — conservation science, communications, education, engineering, and community organizing are all valued skill sets.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How do I donate or fund a specific program?
+              <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                You can make a one-time or recurring donation through our secure online donation portal. If you wish to direct your contribution to a specific program — such as the Mangrove Restoration Project or the Green Schools Initiative — you can designate this during checkout. For major gifts, legacy giving, or corporate philanthropy partnerships, please contact our development team at donate@ecoverse.org to discuss tailored arrangements. All donations are tax-deductible under Indonesian law (NPWP: 01.234.567.8-901.000).
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can corporations or brands partner with EcoVerse?
+              <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. We actively seek corporate partners who are committed to meaningful environmental action — not just brand visibility. Our partnership models include co-funded programs, employee volunteer days, cause-related marketing campaigns, and supply chain sustainability advisory services. We require that all corporate partners meet a minimum environmental responsibility threshold and are transparent about their emissions and waste data. To discuss a partnership, send a proposal to partnerships@ecoverse.org or fill out the contact form above.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              How does EcoVerse measure and report its impact?
+              <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We publish a comprehensive Annual Impact Report every January, detailing program outcomes against targets across all six focus areas. Our monitoring and evaluation framework follows the Theory of Change model, with third-party verification conducted annually by an independent auditor. Key impact metrics — trees planted, carbon sequestered, waste diverted, households reached, students trained — are measured quarterly using standardized field protocols. All reports are freely available on our website under the Resources section.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Does EcoVerse work outside of Indonesia?
+              <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                While Indonesia is our primary focus, we have active partnerships and field projects in Malaysia, the Philippines, and Timor-Leste. We are also a founding member of the Southeast Asia Sustainability Network, which coordinates cross-border conservation initiatives across the region. Our research and advocacy work engages with international bodies including UNEP, GEF, and the ASEAN Centre for Biodiversity to ensure that local lessons inform global policy frameworks.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              What is EcoVerse's stance on carbon offsets?
+              <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                We believe that carbon offsets are a supplementary tool, not a substitute for direct emission reductions. Our reforestation and mangrove programs do generate verified carbon credits under the Verified Carbon Standard (VCS) and Gold Standard frameworks, which we make available to partners. However, we only work with organizations that have committed to aggressive emission reduction targets and use offsets only for residual, hard-to-abate emissions. We do not sell offsets to organizations that use them to claim "net zero" without undertaking real decarbonization.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="eco-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">EcoVerse</span>
+          <p class="footer-desc">A nonprofit organization dedicated to environmental conservation, sustainable development, and climate action across Southeast Asia and beyond.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Programs</p>
+          <ul class="footer-links">
+            <li><a href="programs.html">Reforestation</a></li>
+            <li><a href="programs.html">Zero Waste</a></li>
+            <li><a href="programs.html">Clean Energy</a></li>
+            <li><a href="programs.html">Education</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-heading">Resources</p>
+          <ul class="footer-links">
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="#">Annual Reports</a></li>
+            <li><a href="#">Media Kit</a></li>
+            <li><a href="#">Partners</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-heading">Contact</p>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Jl. Lingkungan Hijau No. 12, Surabaya, East Java 60271</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>hello@ecoverse.org</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span>+62 31 5678 9100</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <span>2025 EcoVerse. All rights reserved.</span>
+        <div class="d-flex gap-3">
+          <a href="#" style="color:rgba(255,255,255,.38);">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,.38);">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
